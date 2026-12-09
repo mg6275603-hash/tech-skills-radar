@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import crypto from 'node:crypto';
 
 const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
 
@@ -69,6 +70,24 @@ function stripHtml(html) {
     .trim();
 }
 
+function normalizeTitleKey(title) {
+  return String(title || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function makeIdeaFingerprint(title, skills) {
+  const normalized = `${normalizeTitleKey(title)}|${(skills || [])
+    .map((s) => normalizeTitleKey(s))
+    .sort()
+    .join(',')}`;
+  return crypto.createHash('sha256').update(normalized).digest('hex').slice(0, 12);
+}
+
 async function fetchJson(url, headers = {}) {
   const res = await fetch(url, {
     headers: { 'User-Agent': 'TechSkillsRadar/1.0', ...headers },
@@ -77,7 +96,6 @@ async function fetchJson(url, headers = {}) {
   return res.json();
 }
 
-// 1. Vagas remotas globais (Remotive: Software Dev & QA)
 async function collectRemotiveJobs() {
   const categories = ['software-dev', 'qa'];
   const jobs = [];
@@ -100,7 +118,6 @@ async function collectRemotiveJobs() {
   return jobs;
 }
 
-// 2. Vagas técnicas internacionais (Arbeitnow)
 async function collectArbeitnowJobs() {
   try {
     const data = await fetchJson('https://www.arbeitnow.com/api/job-board-api');
@@ -121,7 +138,6 @@ async function collectArbeitnowJobs() {
   }
 }
 
-// 3. Mercado Brasileiro e Tendências Globais via Google News RSS
 async function collectBrazilAndTrendsRSS() {
   const queries = [
     { q: 'vagas tecnologia QA automação IA habilidades 2026', hl: 'pt-BR', gl: 'BR', ceid: 'BR:pt-419' },
@@ -147,7 +163,6 @@ async function collectBrazilAndTrendsRSS() {
   return items;
 }
 
-// 4. Ferramentas e ecossistemas emergentes no GitHub (últimos 30 dias)
 async function collectGitHubEmerging() {
   const since = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
   const topics = ['ai-agent', 'mcp', 'playwright', 'qa-automation', 'fastapi'];
@@ -222,7 +237,7 @@ function countSkillFrequencies(jobs) {
   }).sort((a, b) => b.count - a.count);
 }
 
-async function generateMentorSynthesis(stats, rssHeadlines, githubRepos) {
+async function generateMentorSynthesis(stats, rssHeadlines, githubRepos, today) {
   const apiKey = (process.env.GROQ_API_KEY || '').trim();
   if (!apiKey) {
     return '_GROQ_API_KEY não configurada — exibindo apenas dados quantitativos coletados._';
@@ -230,7 +245,7 @@ async function generateMentorSynthesis(stats, rssHeadlines, githubRepos) {
 
   const prompt = `
 Você é um mentor sênior de Engenharia de Software, QA e Automação com IA.
-Analise os dados reais coletados hoje (${new Date().toISOString().slice(0, 10)}) de ${stats.totalJobs} vagas globais, notícias do mercado brasileiro/global e repositórios em alta no GitHub.
+Analise os dados reais coletados hoje (${today}) de ${stats.totalJobs} vagas globais, notícias do mercado brasileiro/global e repositórios em alta no GitHub.
 
 STACK ATUAL DA CANDIDATA:
 ${MY_CURRENT_STACK.join(', ')}
@@ -287,8 +302,96 @@ Escreva em PORTUGUÊS claro, direto e prático (sem enrolação), usando Markdow
     .trim();
 }
 
+async function loadPreviousDashboardState() {
+  try {
+    const raw = await fs.readFile(path.resolve('docs/data.json'), 'utf8');
+    return JSON.parse(raw);
+  } catch {
+    return { projectIdeas: [] };
+  }
+}
+
+async function generateProjectIdeas(ranking, myStack, existingIdeas = []) {
+  const apiKey = (process.env.GROQ_API_KEY || '').trim();
+  if (!apiKey) return [];
+
+  const topSkills = ranking
+    .filter((s) => s.count > 0)
+    .slice(0, 20)
+    .map((s) => `${s.name} (${s.type}, ${s.pct}% das vagas)`);
+
+  const prompt = `
+Você é um arquiteto de software e mentor de carreira.
+Com base nas habilidades mais relevantes do mercado hoje:
+${topSkills.join('\n')}
+
+Stack atual da desenvolvedora:
+${myStack.join(', ')}
+
+Gere de 4 a 6 ideias de projetos práticos de portfólio.
+Regras obrigatórias:
+- Misture projetos SOLO (focados em 1 ferramenta específica que aparece nas vagas, como .NET, Docker, Playwright ou MCP) e projetos CONJUNTOS (combinando 2 ou 3 habilidades, ex: QA automatizado + backend + IA).
+- Dê um nome criativo e claro para cada projeto (ex: "Sentinela .NET API", "QA Guard MCP").
+- Explique em 1-2 frases o que o projeto faz na prática e por que ajuda a fixar aquela(s) habilidade(s).
+- Responda APENAS com JSON válido no formato:
+{
+  "ideas": [
+    {
+      "title": "Nome do Projeto",
+      "mode": "Solo" ou "Conjunto",
+      "skills": ["Habilidade 1", "Habilidade 2"],
+      "summary": "Descrição prática do que construir e o valor para o portfólio."
+    }
+  ]
+}
+
+IDEIAS JÁ GERADAS ANTERIORMENTE (NÃO REPITA NENHUMA DESSAS, NEM AS JÁ DESCARTADAS):
+${existingIdeas.slice(0, 40).map((i) => `- [${i.status || 'active'}] ${i.title} (${(i.skills || []).join(', ')})`).join('\n') || 'Nenhuma ainda.'}
+`.trim();
+
+  const res = await fetch(GROQ_URL, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${apiKey}`,
+    },
+    body: JSON.stringify({
+      model: (process.env.GROQ_MODEL || 'openai/gpt-oss-120b').trim(),
+      temperature: 0.4,
+      max_tokens: 1400,
+      reasoning_effort: 'low',
+      messages: [
+        { role: 'system', content: 'Responda estritamente com JSON válido, sem markdown extra.' },
+        { role: 'user', content: prompt },
+      ],
+    }),
+  });
+
+  if (!res.ok) {
+    console.warn('[ProjectIdeas] Falha no Groq:', res.status);
+    return [];
+  }
+
+  const data = await res.json();
+  const clean = String(data.choices?.[0]?.message?.content || '')
+    .replace(/<think>[\s\S]*?<\/think>/gi, '')
+    .replace(/```json|```/gi, '')
+    .trim();
+
+  const match = clean.match(/\{[\s\S]*\}/);
+  if (!match) return [];
+
+  try {
+    const parsed = JSON.parse(match[0]);
+    return Array.isArray(parsed.ideas) ? parsed.ideas : [];
+  } catch {
+    return [];
+  }
+}
+
 async function run() {
   console.log('=== [Tech Skills Radar] Coletando dados globais e do Brasil ===');
+  const today = new Date().toISOString().slice(0, 10);
 
   const [remotive, arbeitnow, rssHeadlines, githubRepos] = await Promise.all([
     collectRemotiveJobs(),
@@ -305,10 +408,52 @@ async function run() {
   const synthesis = await generateMentorSynthesis(
     { totalJobs: allJobs.length, ranking },
     rssHeadlines,
-    githubRepos
+    githubRepos,
+    today
   );
 
-  const today = new Date().toISOString().slice(0, 10);
+  const prevState = await loadPreviousDashboardState();
+  const existingIdeas = Array.isArray(prevState.projectIdeas) ? prevState.projectIdeas : [];
+
+  // Memória completa: inclui ideias ativas E descartadas para nunca reapresentar
+  const seenIds = new Set(existingIdeas.map((item) => item.id));
+  const seenTitles = new Set(existingIdeas.map((item) => normalizeTitleKey(item.title)));
+
+  const generatedRaw = await generateProjectIdeas(ranking, MY_CURRENT_STACK, existingIdeas);
+  let addedCount = 0;
+
+  for (const raw of generatedRaw) {
+    const title = String(raw.title || '').trim();
+    const skills = Array.isArray(raw.skills) ? raw.skills.map(String) : [];
+    if (!title || !skills.length) continue;
+
+    const id = makeIdeaFingerprint(title, skills);
+    const titleKey = normalizeTitleKey(title);
+
+    if (seenIds.has(id) || seenTitles.has(titleKey)) {
+      continue;
+    }
+
+    seenIds.add(id);
+    seenTitles.add(titleKey);
+    existingIdeas.unshift({
+      id,
+      title,
+      mode: raw.mode === 'Solo' ? 'Solo' : 'Conjunto',
+      skills,
+      summary: String(raw.summary || '').trim(),
+      createdAt: today,
+      status: 'active',
+    });
+    addedCount++;
+  }
+
+  if (addedCount === 0) {
+    console.log('Nenhuma ideia inédita gerada neste ciclo — mantendo histórico completo sem duplicatas.');
+  } else {
+    console.log(`${addedCount} nova(s) ideia(s) adicionada(s); ${existingIdeas.length} no histórico total.`);
+  }
+
   const tableRows = ranking
     .filter((r) => r.count > 0)
     .map((r, i) => `| ${i + 1} | **${r.name}** | ${r.category} | ${r.type} | ${r.count} (${r.pct}%) |`)
@@ -339,7 +484,6 @@ ${githubRepos.map((r) => `- **[${r.name}](https://github.com/${r.name})** (\`${r
 
   await fs.writeFile(path.resolve('RELATORIO_SKILLS.md'), markdown, 'utf8');
 
-  // Salva também os dados estruturados para a vitrine web (GitHub Pages)
   await fs.mkdir(path.resolve('docs'), { recursive: true });
   const dashboardPayload = {
     updatedAt: today,
@@ -347,11 +491,13 @@ ${githubRepos.map((r) => `- **[${r.name}](https://github.com/${r.name})** (\`${r
       totalJobs: allJobs.length,
       totalHeadlines: rssHeadlines.length,
       totalRepos: githubRepos.length,
+      activeIdeas: existingIdeas.filter((i) => i.status === 'active').length,
     },
     myStack: MY_CURRENT_STACK,
     ranking,
     headlines: rssHeadlines.slice(0, 12),
     githubRepos,
+    projectIdeas: existingIdeas,
     synthesisMarkdown: synthesis,
   };
 

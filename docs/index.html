@@ -3,76 +3,152 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tech Skills Radar — Inteligência de Mercado & Engenharia</title>
+  <title>Tech Skills Radar — Mascotes, Habilidades & Ideias</title>
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <style>
     :root {
-      --bg: #0b0f19;
-      --surface: #121826;
-      --surface-2: #1a2235;
-      --border: #263147;
-      --text: #e2e8f0;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-2: #818cf8;
-      --green: #34d399;
-      --amber: #fbbf24;
-      --pink: #f472b6;
+      --bg: #121524;
+      --bg-soft: #191e33;
+      --surface: #1f2640;
+      --surface-2: #283152;
+      --border: #36426e;
+      --text: #f3f5ff;
+      --muted: #aab3d6;
+
+      --mint: #6ee7b7;
+      --sky: #7dd3fc;
+      --lavender: #c4b5fd;
+      --peach: #fdba74;
+      --rose: #f9a8d4;
+      --butter: #fde68a;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top right, #162038 0%, var(--bg) 45%);
+      font-family: "Nunito", "Quicksand", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(196, 181, 253, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(253, 186, 116, 0.14), transparent 38%),
+        radial-gradient(circle at 50% 90%, rgba(110, 231, 183, 0.09), transparent 45%),
+        var(--bg);
       color: var(--text);
       line-height: 1.6;
       min-height: 100vh;
     }
 
     .container {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 2.5rem 1.25rem 4rem;
+      padding: 2rem 1.25rem 4rem;
     }
 
+    /* Animações suaves dos mascotes */
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes antennaSwing {
+      0%, 100% { transform: rotate(-6deg); }
+      50% { transform: rotate(8deg); }
+    }
+
+    @keyframes tailWag {
+      0%, 100% { transform: rotate(-7deg); }
+      50% { transform: rotate(9deg); }
+    }
+
+    @keyframes earTwitch {
+      0%, 88%, 100% { transform: rotate(0deg); }
+      92% { transform: rotate(-6deg); }
+      96% { transform: rotate(4deg); }
+    }
+
+    @keyframes blinkEyes {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.1); }
+    }
+
+    .float-anim {
+      animation: floatGentle 3.4s ease-in-out infinite;
+    }
+
+    .antenna-group {
+      transform-origin: 50px 26px;
+      animation: antennaSwing 2.6s ease-in-out infinite;
+    }
+
+    .fox-tail {
+      transform-origin: 24px 66px;
+      animation: tailWag 2.2s ease-in-out infinite;
+    }
+
+    .fox-ear-l {
+      transform-origin: 42px 34px;
+      animation: earTwitch 4.5s ease-in-out infinite;
+    }
+
+    .eye-blink {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: blinkEyes 4.2s ease-in-out infinite;
+    }
+
+    /* Header fofo */
     header {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
       gap: 1.5rem;
-      padding-bottom: 2rem;
-      border-bottom: 1px solid var(--border);
+      background: linear-gradient(135deg, rgba(31, 38, 64, 0.92), rgba(25, 30, 51, 0.92));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 1.6rem 1.8rem;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.25);
     }
 
-    .badge-live {
+    .hero-left {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .mascot-pair {
+      display: flex;
+      align-items: flex-end;
+      gap: 0.35rem;
+    }
+
+    .badge-cute {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      background: rgba(52, 211, 153, 0.12);
-      color: var(--green);
-      border: 1px solid rgba(52, 211, 153, 0.3);
-      padding: 0.3rem 0.75rem;
+      gap: 0.45rem;
+      background: rgba(110, 231, 183, 0.14);
+      color: var(--mint);
+      border: 1px solid rgba(110, 231, 183, 0.35);
+      padding: 0.28rem 0.75rem;
       border-radius: 999px;
       font-size: 0.8rem;
-      font-weight: 600;
-      margin-bottom: 0.75rem;
+      font-weight: 700;
+      margin-bottom: 0.55rem;
     }
 
     .dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 8px var(--green);
+      background: var(--mint);
+      box-shadow: 0 0 8px var(--mint);
     }
 
     h1 {
-      font-size: clamp(1.75rem, 3vw, 2.4rem);
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
       font-weight: 800;
       letter-spacing: -0.02em;
-      background: linear-gradient(90deg, #fff, var(--accent));
+      background: linear-gradient(90deg, var(--sky), var(--lavender), var(--peach));
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -80,65 +156,71 @@
 
     .subtitle {
       color: var(--muted);
-      max-width: 650px;
-      margin-top: 0.4rem;
-      font-size: 0.98rem;
+      max-width: 560px;
+      margin-top: 0.35rem;
+      font-size: 0.96rem;
     }
 
     .meta-box {
-      background: var(--surface);
+      background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 0.9rem 1.1rem;
+      border-radius: 16px;
+      padding: 0.95rem 1.15rem;
       font-size: 0.85rem;
       color: var(--muted);
+      min-width: 220px;
     }
 
-    .meta-box strong { color: var(--text); display: block; font-size: 0.95rem; }
+    .meta-box strong { color: var(--butter); display: block; font-size: 1rem; margin: 0.1rem 0; }
 
     /* KPIs */
     .kpis {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
       gap: 1rem;
-      margin: 1.75rem 0;
+      margin: 1.6rem 0;
     }
 
     .kpi-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.2rem;
+      border-radius: 20px;
+      padding: 1.15rem 1.25rem;
+      transition: transform 0.2s ease;
     }
 
-    .kpi-label { font-size: 0.82rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
-    .kpi-value { font-size: 1.85rem; font-weight: 800; margin-top: 0.25rem; color: #fff; }
-    .kpi-sub { font-size: 0.8rem; color: var(--accent); margin-top: 0.15rem; }
+    .kpi-card:hover { transform: translateY(-3px); }
+    .kpi-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; }
+    .kpi-value { font-size: 1.85rem; font-weight: 800; margin-top: 0.2rem; color: var(--sky); }
+    .kpi-card:nth-child(2) .kpi-value { color: var(--lavender); }
+    .kpi-card:nth-child(3) .kpi-value { color: var(--peach); }
+    .kpi-card:nth-child(4) .kpi-value { color: var(--mint); }
+    .kpi-sub { font-size: 0.8rem; color: var(--muted); margin-top: 0.15rem; }
 
     /* Tabs */
     .tabs {
       display: flex;
-      gap: 0.6rem;
+      gap: 0.65rem;
       flex-wrap: wrap;
-      margin: 2rem 0 1.25rem;
+      margin: 1.75rem 0 1.25rem;
     }
 
     .tab-btn {
       background: var(--surface);
       color: var(--muted);
       border: 1px solid var(--border);
-      padding: 0.6rem 1.1rem;
-      border-radius: 10px;
+      padding: 0.62rem 1.15rem;
+      border-radius: 999px;
       cursor: pointer;
-      font-weight: 600;
-      font-size: 0.9rem;
-      transition: all 0.15s ease;
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: all 0.18s ease;
     }
 
-    .tab-btn:hover { border-color: var(--accent); color: var(--text); }
+    .tab-btn:hover { border-color: var(--lavender); color: var(--text); transform: translateY(-1px); }
     .tab-btn.active {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(129, 140, 248, 0.18));
-      border-color: var(--accent);
+      background: linear-gradient(135deg, rgba(125, 211, 252, 0.22), rgba(196, 181, 253, 0.25));
+      border-color: var(--sky);
       color: #fff;
     }
 
@@ -151,74 +233,76 @@
       flex-wrap: wrap;
       gap: 0.75rem;
       margin-bottom: 1.25rem;
+      align-items: center;
     }
 
     input[type="search"], select {
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 0.6rem 0.9rem;
-      border-radius: 10px;
+      padding: 0.62rem 1rem;
+      border-radius: 14px;
       font-size: 0.9rem;
       outline: none;
     }
 
     input[type="search"] { flex: 1; min-width: 220px; }
-    input[type="search"]:focus, select:focus { border-color: var(--accent); }
+    input[type="search"]:focus, select:focus { border-color: var(--sky); }
 
-    /* Skills list */
+    /* Cards */
     .skills-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 0.9rem;
+      gap: 1rem;
     }
 
     .skill-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1rem 1.1rem;
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      border-radius: 20px;
+      padding: 1.1rem 1.2rem;
+      transition: transform 0.18s ease, border-color 0.18s ease;
     }
 
-    .skill-card:hover { transform: translateY(-2px); border-color: #3b4b6b; }
+    .skill-card:hover { transform: translateY(-3px); border-color: var(--lavender); }
 
     .skill-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 0.5rem;
+      gap: 0.6rem;
     }
 
-    .skill-name { font-weight: 700; font-size: 1rem; color: #fff; }
+    .skill-name { font-weight: 800; font-size: 1.02rem; color: #fff; }
     .skill-cat { font-size: 0.78rem; color: var(--muted); margin-top: 0.15rem; }
 
-    .pills { display: flex; gap: 0.35rem; flex-wrap: wrap; margin-top: 0.55rem; }
+    .pills { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.6rem; }
 
     .pill {
-      font-size: 0.72rem;
-      padding: 0.18rem 0.55rem;
-      border-radius: 6px;
-      font-weight: 600;
+      font-size: 0.73rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-weight: 700;
     }
 
-    .pill-consolidada { background: rgba(56, 189, 248, 0.14); color: var(--accent); }
-    .pill-moderna { background: rgba(129, 140, 248, 0.16); color: var(--accent-2); }
-    .pill-emergente { background: rgba(244, 114, 182, 0.16); color: var(--pink); }
-    .pill-match { background: rgba(52, 211, 153, 0.14); color: var(--green); }
-    .pill-gap { background: rgba(251, 191, 36, 0.14); color: var(--amber); }
+    .pill-consolidada { background: rgba(125, 211, 252, 0.16); color: var(--sky); }
+    .pill-moderna { background: rgba(196, 181, 253, 0.18); color: var(--lavender); }
+    .pill-emergente { background: rgba(249, 168, 212, 0.18); color: var(--rose); }
+    .pill-match { background: rgba(110, 231, 183, 0.16); color: var(--mint); }
+    .pill-gap { background: rgba(253, 230, 138, 0.16); color: var(--butter); }
+    .pill-solo { background: rgba(253, 186, 116, 0.18); color: var(--peach); }
 
     .bar-wrap {
-      margin-top: 0.75rem;
+      margin-top: 0.8rem;
       background: var(--surface-2);
-      height: 8px;
+      height: 9px;
       border-radius: 999px;
       overflow: hidden;
     }
 
     .bar-fill {
       height: 100%;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      background: linear-gradient(90deg, var(--sky), var(--lavender), var(--mint));
       border-radius: 999px;
     }
 
@@ -230,33 +314,33 @@
       margin-top: 0.35rem;
     }
 
-    /* Synthesis Markdown */
+    /* Markdown box */
     .markdown-box {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 22px;
       padding: 1.75rem;
     }
 
     .markdown-box h3 {
-      color: var(--accent);
+      color: var(--peach);
       margin: 1.4rem 0 0.6rem;
       font-size: 1.15rem;
     }
 
     .markdown-box h3:first-child { margin-top: 0; }
-    .markdown-box p { margin-bottom: 0.85rem; color: #cbd5e1; }
-    .markdown-box ul, .markdown-box ol { margin: 0.5rem 0 1rem 1.35rem; color: #cbd5e1; }
+    .markdown-box p { margin-bottom: 0.85rem; color: #e2e8f0; }
+    .markdown-box ul, .markdown-box ol { margin: 0.5rem 0 1rem 1.35rem; color: #e2e8f0; }
     .markdown-box li { margin-bottom: 0.4rem; }
-    .markdown-box strong { color: #fff; }
+    .markdown-box strong { color: var(--butter); }
 
     /* Repos */
-    .repo-list { display: grid; gap: 0.8rem; }
+    .repo-list { display: grid; gap: 0.85rem; }
     .repo-item {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1rem 1.2rem;
+      border-radius: 18px;
+      padding: 1rem 1.25rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -264,26 +348,49 @@
       flex-wrap: wrap;
     }
 
-    .repo-item a { color: var(--accent); font-weight: 700; text-decoration: none; }
+    .repo-item a { color: var(--sky); font-weight: 800; text-decoration: none; }
     .repo-item a:hover { text-decoration: underline; }
     .repo-desc { font-size: 0.88rem; color: var(--muted); margin-top: 0.25rem; }
     .repo-stars {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      padding: 0.35rem 0.7rem;
-      border-radius: 8px;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
       font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--amber);
+      font-weight: 800;
+      color: var(--butter);
       white-space: nowrap;
     }
 
-    footer {
+    /* Mascote rodapé interativo */
+    .mascot-dock {
       margin-top: 3rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--border);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 1rem 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .speech-bubble {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 0.65rem 1rem;
+      font-size: 0.9rem;
+      color: var(--text);
+      flex: 1;
+      min-width: 240px;
+    }
+
+    footer {
+      margin-top: 1.5rem;
       text-align: center;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       color: var(--muted);
     }
   </style>
@@ -291,15 +398,82 @@
 <body>
   <div class="container">
     <header>
-      <div>
-        <div class="badge-live"><span class="dot"></span> Pipeline Autônomo via GitHub Actions</div>
-        <h1>Tech Skills Radar</h1>
-        <p class="subtitle">
-          Monitoramento contínuo de vagas globais, tendências de engenharia de software, QA e automação com IA para orientar evolução técnica baseada em dados reais.
-        </p>
+      <div class="hero-left">
+        <div class="mascot-pair">
+          <!-- Robozinho fofo animado -->
+          <svg class="float-anim" width="76" height="84" viewBox="0 0 100 110" aria-label="Robozinho mascote">
+            <g class="antenna-group">
+              <line x1="50" y1="26" x2="50" y2="11" stroke="#c4b5fd" stroke-width="4" stroke-linecap="round" />
+              <circle cx="50" cy="9" r="6" fill="#f9a8d4" />
+            </g>
+            <!-- Bracinhos -->
+            <path d="M22 62 Q10 56 14 44" fill="none" stroke="#7dd3fc" stroke-width="5" stroke-linecap="round" />
+            <path d="M78 62 Q90 56 86 44" fill="none" stroke="#7dd3fc" stroke-width="5" stroke-linecap="round" />
+            <!-- Corpo -->
+            <rect x="30" y="56" width="40" height="34" rx="14" fill="#c4b5fd" />
+            <circle cx="50" cy="73" r="6" fill="#6ee7b7" />
+            <!-- Cabeça -->
+            <rect x="24" y="24" width="52" height="36" rx="16" fill="#7dd3fc" />
+            <rect x="31" y="31" width="38" height="22" rx="10" fill="#121524" />
+            <!-- Olhos e bochechas -->
+            <g class="eye-blink">
+              <circle cx="42" cy="42" r="4.5" fill="#6ee7b7" />
+              <circle cx="58" cy="42" r="4.5" fill="#6ee7b7" />
+            </g>
+            <circle cx="35" cy="47" r="3" fill="#f9a8d4" opacity="0.8" />
+            <circle cx="65" cy="47" r="3" fill="#f9a8d4" opacity="0.8" />
+            <!-- Pezinhos -->
+            <rect x="33" y="90" width="12" height="8" rx="4" fill="#7dd3fc" />
+            <rect x="55" y="90" width="12" height="8" rx="4" fill="#7dd3fc" />
+          </svg>
+
+          <!-- Rapozinha fofa animada -->
+          <svg class="float-anim" style="animation-delay: 0.7s;" width="82" height="84" viewBox="0 0 105 110" aria-label="Rapozinha mascote">
+            <!-- Rabinho abanando -->
+            <g class="fox-tail">
+              <path d="M26 70 C8 68, 6 44, 24 44 C34 44, 34 62, 26 70 Z" fill="#fdba74" />
+              <path d="M13 50 C14 44, 21 43, 24 46 C20 50, 16 52, 13 50 Z" fill="#fff7ed" />
+            </g>
+            <!-- Corpo -->
+            <ellipse cx="52" cy="76" rx="20" ry="18" fill="#fb923c" />
+            <ellipse cx="52" cy="79" rx="11" ry="12" fill="#fff7ed" />
+            <!-- Patinhas -->
+            <ellipse cx="42" cy="93" rx="6" ry="4.5" fill="#1f2640" />
+            <ellipse cx="62" cy="93" rx="6" ry="4.5" fill="#1f2640" />
+            <!-- Orelhas -->
+            <g class="fox-ear-l">
+              <polygon points="34,42 30,18 48,32" fill="#fb923c" />
+              <polygon points="36,38 34,24 44,33" fill="#1f2640" />
+            </g>
+            <polygon points="70,42 74,18 56,32" fill="#fb923c" />
+            <polygon points="68,38 70,24 60,33" fill="#1f2640" />
+            <!-- Cabeça -->
+            <ellipse cx="52" cy="46" rx="22" ry="18" fill="#fb923c" />
+            <!-- Bochechas brancas -->
+            <ellipse cx="41" cy="52" rx="9" ry="6.5" fill="#fff7ed" />
+            <ellipse cx="63" cy="52" rx="9" ry="6.5" fill="#fff7ed" />
+            <!-- Olhos e focinho -->
+            <g class="eye-blink">
+              <circle cx="43" cy="45" r="3.6" fill="#121524" />
+              <circle cx="44.2" cy="43.8" r="1.3" fill="#ffffff" />
+              <circle cx="61" cy="45" r="3.6" fill="#121524" />
+              <circle cx="62.2" cy="43.8" r="1.3" fill="#ffffff" />
+            </g>
+            <circle cx="52" cy="52" r="3.4" fill="#121524" />
+          </svg>
+        </div>
+
+        <div>
+          <div class="badge-cute"><span class="dot"></span> Radar Fofo &amp; Autônomo · GitHub Actions</div>
+          <h1>Tech Skills Radar</h1>
+          <p class="subtitle">
+            Nossos robozinhos e rapozinhas vasculham vagas, ferramentas e tendências para ajudar você a escolher o próximo passo sem estresse.
+          </p>
+        </div>
       </div>
+
       <div class="meta-box">
-        <span>Última coleta automatizada</span>
+        <span>Última atualização</span>
         <strong id="updated-at">Carregando...</strong>
         <span id="stack-match-summary">Calculando aderência...</span>
       </div>
@@ -309,32 +483,45 @@
       <div class="kpi-card">
         <div class="kpi-label">Vagas Analisadas</div>
         <div class="kpi-value" id="kpi-jobs">—</div>
-        <div class="kpi-sub">Remotive & Arbeitnow (Global)</div>
+        <div class="kpi-sub">Remotive &amp; Arbeitnow</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">Sinais de Mercado</div>
         <div class="kpi-value" id="kpi-news">—</div>
-        <div class="kpi-sub">Brasil & Tendências Globais</div>
+        <div class="kpi-sub">Brasil &amp; Global</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Repos em Ascensão</div>
+        <div class="kpi-label">Repos em Alta</div>
         <div class="kpi-value" id="kpi-repos">—</div>
-        <div class="kpi-sub">GitHub (Últimos 30 dias)</div>
+        <div class="kpi-sub">GitHub (30 dias)</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Aderência Top 15</div>
-        <div class="kpi-value" id="kpi-fit">—</div>
-        <div class="kpi-sub">Cobertura da stack atual</div>
+        <div class="kpi-label">Ideias Ativas</div>
+        <div class="kpi-value" id="kpi-ideas">—</div>
+        <div class="kpi-sub">Prontas para explorar</div>
       </div>
     </section>
 
     <nav class="tabs">
-      <button class="tab-btn active" data-tab="ranking">Ranking de Habilidades</button>
+      <button class="tab-btn active" data-tab="ideas">Ideias de Projetos</button>
+      <button class="tab-btn" data-tab="ranking">Ranking de Habilidades</button>
       <button class="tab-btn" data-tab="roadmap">Plano de Evolução (IA)</button>
-      <button class="tab-btn" data-tab="repos">Ferramentas Emergentes (GitHub)</button>
+      <button class="tab-btn" data-tab="repos">Ferramentas Emergentes</button>
     </nav>
 
-    <section id="tab-ranking" class="panel active">
+    <section id="tab-ideas" class="panel active">
+      <div class="filters">
+        <select id="idea-mode-filter">
+          <option value="ALL">Solo e Conjuntos</option>
+          <option value="Solo">Apenas Solo (1 foco)</option>
+          <option value="Conjunto">Apenas Conjuntos (multi-skill)</option>
+        </select>
+        <button class="tab-btn" id="toggle-dismissed-btn" type="button">Ver arquivadas (memória)</button>
+      </div>
+      <div class="skills-grid" id="ideas-grid"></div>
+    </section>
+
+    <section id="tab-ranking" class="panel">
       <div class="filters">
         <input type="search" id="search-input" placeholder="Buscar habilidade (ex: Playwright, Python, Docker, MCP)..." />
         <select id="cat-filter">
@@ -358,16 +545,48 @@
       <div class="repo-list" id="repo-list"></div>
     </section>
 
+    <div class="mascot-dock">
+      <svg class="float-anim" width="52" height="52" viewBox="0 0 105 110" aria-hidden="true">
+        <g class="fox-tail">
+          <path d="M26 70 C8 68, 6 44, 24 44 C34 44, 34 62, 26 70 Z" fill="#fdba74" />
+        </g>
+        <ellipse cx="52" cy="64" rx="22" ry="20" fill="#fb923c" />
+        <polygon points="34,48 30,24 48,38" fill="#fb923c" />
+        <polygon points="70,48 74,24 56,38" fill="#fb923c" />
+        <ellipse cx="41" cy="68" rx="9" ry="6" fill="#fff7ed" />
+        <ellipse cx="63" cy="68" rx="9" ry="6" fill="#fff7ed" />
+        <g class="eye-blink">
+          <circle cx="43" cy="61" r="3.5" fill="#121524" />
+          <circle cx="61" cy="61" r="3.5" fill="#121524" />
+        </g>
+        <circle cx="52" cy="68" r="3.2" fill="#121524" />
+      </svg>
+      <div class="speech-bubble" id="mascot-tip">
+        Dica da rapozinha: clique em <strong>Concluir / Descartar</strong> numa ideia para tirá-la da tela sem que ela volte a ser sorteada depois!
+      </div>
+      <button class="tab-btn" id="next-tip-btn" type="button">Trocar dica</button>
+    </div>
+
     <footer>
-      Desenvolvido por <strong>Mirian Soares Gomes</strong> · Coleta automatizada com Node.js, APIs públicas de vagas, GitHub Search API e auditoria LLM.
+      Feito por <strong>Mirian Soares Gomes</strong> · Vitrine estática com mascotes animados em SVG + dados atualizados pelo GitHub Actions.
     </footer>
   </div>
 
   <script>
-    // Troca de abas
-    document.querySelectorAll('.tab-btn').forEach(btn => {
+    const tips = [
+      'Dica da rapozinha: clique em "Concluir / Descartar" numa ideia para tirá-la da tela sem que ela volte a ser sorteada depois!',
+      'Dica do robozinho: projetos solo ajudam a testar uma ferramenta nova rapidinho; projetos conjuntos mostram integração real no portfólio.',
+      'Dica da rapozinha: misturar QA/testes com automação ou backend costuma destacar bastante o cuidado com qualidade.'
+    ];
+    let tipIdx = 0;
+    document.getElementById('next-tip-btn').addEventListener('click', () => {
+      tipIdx = (tipIdx + 1) % tips.length;
+      document.getElementById('mascot-tip').innerHTML = tips[tipIdx];
+    });
+
+    document.querySelectorAll('.tab-btn[data-tab]').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-btn[data-tab]').forEach(b => b.classList.remove('active'));
         document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
         btn.classList.add('active');
         document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
@@ -389,15 +608,87 @@
       document.getElementById('kpi-news').textContent = data.stats?.totalHeadlines ?? 0;
       document.getElementById('kpi-repos').textContent = data.stats?.totalRepos ?? 0;
 
+      const DISMISSED_KEY = 'tech_skills_radar_dismissed_v1';
+      const localDismissed = new Set(JSON.parse(localStorage.getItem(DISMISSED_KEY) || '[]'));
+      let showDismissed = false;
+
+      function isDismissed(idea) {
+        return idea.status === 'dismissed' || localDismissed.has(idea.id);
+      }
+
+      const allIdeas = data.projectIdeas || [];
+      function updateIdeasKpi() {
+        const activeCount = allIdeas.filter(i => !isDismissed(i)).length;
+        document.getElementById('kpi-ideas').textContent = activeCount;
+      }
+
+      function renderIdeas() {
+        updateIdeasKpi();
+        const modeFilter = document.getElementById('idea-mode-filter').value;
+        const visibleIdeas = allIdeas.filter(idea => {
+          if (modeFilter !== 'ALL' && idea.mode !== modeFilter) return false;
+          const dismissed = isDismissed(idea);
+          return showDismissed ? dismissed : !dismissed;
+        });
+
+        const grid = document.getElementById('ideas-grid');
+        if (!visibleIdeas.length) {
+          grid.innerHTML = `<div class="kpi-card"><p style="color:var(--muted)">${
+            showDismissed
+              ? 'Nenhuma ideia arquivada por aqui ainda.'
+              : 'Nenhuma ideia pendente na tela agora. Quando o radar gerar novas ideias inéditas, elas aparecem aqui!'
+          }</p></div>`;
+          return;
+        }
+
+        grid.innerHTML = visibleIdeas.map(idea => {
+          const dismissed = isDismissed(idea);
+          return `
+            <div class="skill-card">
+              <div class="skill-top">
+                <div>
+                  <div class="skill-name">${idea.title}</div>
+                  <div class="skill-cat">Criada em ${idea.createdAt || data.updatedAt}</div>
+                </div>
+                <span class="pill ${idea.mode === 'Solo' ? 'pill-solo' : 'pill-emergente'}">${idea.mode}</span>
+              </div>
+              <p style="margin-top:0.65rem;font-size:0.9rem;color:#e2e8f0;">${idea.summary}</p>
+              <div class="pills">
+                ${(idea.skills || []).map(sk => `<span class="pill pill-moderna">${sk}</span>`).join('')}
+              </div>
+              <div style="margin-top:0.95rem;display:flex;justify-content:flex-end;">
+                ${!dismissed
+                  ? `<button class="tab-btn" style="padding:0.4rem 0.85rem;font-size:0.8rem;" data-dismiss-id="${idea.id}">✓ Concluir / Descartar</button>`
+                  : `<span class="pill pill-match">Guardada na memória</span>`
+                }
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('[data-dismiss-id]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-dismiss-id');
+            localDismissed.add(id);
+            localStorage.setItem(DISMISSED_KEY, JSON.stringify([...localDismissed]));
+            renderIdeas();
+          });
+        });
+      }
+
+      document.getElementById('idea-mode-filter').addEventListener('change', renderIdeas);
+      document.getElementById('toggle-dismissed-btn').addEventListener('click', (e) => {
+        showDismissed = !showDismissed;
+        e.target.textContent = showDismissed ? 'Voltar para ideias ativas' : 'Ver arquivadas (memória)';
+        renderIdeas();
+      });
+      renderIdeas();
+
       const activeSkills = (data.ranking || []).filter(s => s.count > 0);
       const top15 = activeSkills.slice(0, 15);
       const matchedTop15 = top15.filter(s => hasSkillInStack(s.name, data.myStack || [])).length;
-      const fitPct = top15.length ? Math.round((matchedTop15 / top15.length) * 100) : 0;
+      document.getElementById('stack-match-summary').textContent = `${matchedTop15} de ${top15.length} skills do Top 15 na sua stack`;
 
-      document.getElementById('kpi-fit').textContent = fitPct + '%';
-      document.getElementById('stack-match-summary').textContent = `${matchedTop15} de ${top15.length} skills do Top 15 já no portfólio`;
-
-      // Preenche filtro de categorias
       const categories = [...new Set(activeSkills.map(s => s.category))];
       const catSelect = document.getElementById('cat-filter');
       categories.forEach(cat => {
@@ -421,8 +712,7 @@
           return true;
         });
 
-        const grid = document.getElementById('skills-grid');
-        grid.innerHTML = filtered.map(s => {
+        document.getElementById('skills-grid').innerHTML = filtered.map(s => {
           const inStack = hasSkillInStack(s.name, data.myStack || []);
           const typeClass = s.type === 'Emergente' ? 'pill-emergente' : (s.type === 'Moderna' ? 'pill-moderna' : 'pill-consolidada');
           const barWidth = Math.max(6, Math.round((s.count / maxCount) * 100));
@@ -439,7 +729,7 @@
                 <span class="pill ${typeClass}">${s.type}</span>
                 ${inStack
                   ? '<span class="pill pill-match">✓ Na sua stack</span>'
-                  : '<span class="pill pill-gap">+ Oportunidade de estudo</span>'}
+                  : '<span class="pill pill-gap">+ Nova para explorar</span>'}
               </div>
               <div class="bar-wrap"><div class="bar-fill" style="width:${barWidth}%"></div></div>
               <div class="bar-meta">
@@ -456,13 +746,11 @@
       document.getElementById('type-filter').addEventListener('change', renderSkills);
       renderSkills();
 
-      // Renderiza síntese da IA
       const synthesisHtml = window.marked
         ? window.marked.parse(data.synthesisMarkdown || '')
         : `<pre>${data.synthesisMarkdown || ''}</pre>`;
       document.getElementById('synthesis-box').innerHTML = synthesisHtml;
 
-      // Renderiza repos do GitHub
       document.getElementById('repo-list').innerHTML = (data.githubRepos || []).map(r => `
         <div class="repo-item">
           <div>
@@ -475,7 +763,7 @@
     }
 
     init().catch(err => {
-      document.getElementById('skills-grid').innerHTML = `<p>Erro ao carregar dados: ${err.message}</p>`;
+      document.getElementById('ideas-grid').innerHTML = `<p>Erro ao carregar dados: ${err.message}</p>`;
     });
   </script>
 </body>
