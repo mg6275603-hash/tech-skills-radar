@@ -1,0 +1,38 @@
+name: Tech Skills Radar (Global & Brasil)
+
+on:
+  schedule:
+    # Roda toda segunda e quinta-feira às 12:00 UTC (08:00 em Rondônia)
+    - cron: '0 12 * * 1,4'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Executar Radar de Habilidades
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_MODEL: openai/gpt-oss-120b
+        run: node agent/skills-radar.js
+
+      - name: Publicar relatório atualizado no repositório
+        run: |
+          git config user.name "Tech Skills Radar Bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add RELATORIO_SKILLS.md
+          git diff --staged --quiet || git commit -m "Update weekly tech skills & market report"
+          git push

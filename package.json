@@ -1,0 +1,8 @@
+{
+  "name": "tech-skills-radar",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "radar": "node agent/skills-radar.js"
+  }
+}
