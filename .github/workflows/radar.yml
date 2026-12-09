@@ -33,6 +33,6 @@ jobs:
         run: |
           git config user.name "Tech Skills Radar Bot"
           git config user.email "bot@users.noreply.github.com"
-          git add RELATORIO_SKILLS.md
+          git add RELATORIO_SKILLS.md docs/data.json
           git diff --staged --quiet || git commit -m "Update weekly tech skills & market report"
           git push

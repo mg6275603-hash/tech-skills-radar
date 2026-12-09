@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tech Skills Radar — Inteligência de Mercado & Engenharia</title>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #121826;
+      --surface-2: #1a2235;
+      --border: #263147;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --pink: #f472b6;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #162038 0%, var(--bg) 45%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1.5rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(52, 211, 153, 0.12);
+      color: var(--green);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+    }
+
+    h1 {
+      font-size: clamp(1.75rem, 3vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #fff, var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      max-width: 650px;
+      margin-top: 0.4rem;
+      font-size: 0.98rem;
+    }
+
+    .meta-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.9rem 1.1rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .meta-box strong { color: var(--text); display: block; font-size: 0.95rem; }
+
+    /* KPIs */
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin: 1.75rem 0;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.2rem;
+    }
+
+    .kpi-label { font-size: 0.82rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 1.85rem; font-weight: 800; margin-top: 0.25rem; color: #fff; }
+    .kpi-sub { font-size: 0.8rem; color: var(--accent); margin-top: 0.15rem; }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin: 2rem 0 1.25rem;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.6rem 1.1rem;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover { border-color: var(--accent); color: var(--text); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(129, 140, 248, 0.18));
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* Filters */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    input[type="search"], select {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.6rem 0.9rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    input[type="search"] { flex: 1; min-width: 220px; }
+    input[type="search"]:focus, select:focus { border-color: var(--accent); }
+
+    /* Skills list */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .skill-card:hover { transform: translateY(-2px); border-color: #3b4b6b; }
+
+    .skill-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .skill-name { font-weight: 700; font-size: 1rem; color: #fff; }
+    .skill-cat { font-size: 0.78rem; color: var(--muted); margin-top: 0.15rem; }
+
+    .pills { display: flex; gap: 0.35rem; flex-wrap: wrap; margin-top: 0.55rem; }
+
+    .pill {
+      font-size: 0.72rem;
+      padding: 0.18rem 0.55rem;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .pill-consolidada { background: rgba(56, 189, 248, 0.14); color: var(--accent); }
+    .pill-moderna { background: rgba(129, 140, 248, 0.16); color: var(--accent-2); }
+    .pill-emergente { background: rgba(244, 114, 182, 0.16); color: var(--pink); }
+    .pill-match { background: rgba(52, 211, 153, 0.14); color: var(--green); }
+    .pill-gap { background: rgba(251, 191, 36, 0.14); color: var(--amber); }
+
+    .bar-wrap {
+      margin-top: 0.75rem;
+      background: var(--surface-2);
+      height: 8px;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border-radius: 999px;
+    }
+
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.35rem;
+    }
+
+    /* Synthesis Markdown */
+    .markdown-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.75rem;
+    }
+
+    .markdown-box h3 {
+      color: var(--accent);
+      margin: 1.4rem 0 0.6rem;
+      font-size: 1.15rem;
+    }
+
+    .markdown-box h3:first-child { margin-top: 0; }
+    .markdown-box p { margin-bottom: 0.85rem; color: #cbd5e1; }
+    .markdown-box ul, .markdown-box ol { margin: 0.5rem 0 1rem 1.35rem; color: #cbd5e1; }
+    .markdown-box li { margin-bottom: 0.4rem; }
+    .markdown-box strong { color: #fff; }
+
+    /* Repos */
+    .repo-list { display: grid; gap: 0.8rem; }
+    .repo-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .repo-item a { color: var(--accent); font-weight: 700; text-decoration: none; }
+    .repo-item a:hover { text-decoration: underline; }
+    .repo-desc { font-size: 0.88rem; color: var(--muted); margin-top: 0.25rem; }
+    .repo-stars {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.7rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--amber);
+      white-space: nowrap;
+    }
+
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <div class="badge-live"><span class="dot"></span> Pipeline Autônomo via GitHub Actions</div>
+        <h1>Tech Skills Radar</h1>
+        <p class="subtitle">
+          Monitoramento contínuo de vagas globais, tendências de engenharia de software, QA e automação com IA para orientar evolução técnica baseada em dados reais.
+        </p>
+      </div>
+      <div class="meta-box">
+        <span>Última coleta automatizada</span>
+        <strong id="updated-at">Carregando...</strong>
+        <span id="stack-match-summary">Calculando aderência...</span>
+      </div>
+    </header>
+
+    <section class="kpis">
+      <div class="kpi-card">
+        <div class="kpi-label">Vagas Analisadas</div>
+        <div class="kpi-value" id="kpi-jobs">—</div>
+        <div class="kpi-sub">Remotive & Arbeitnow (Global)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Sinais de Mercado</div>
+        <div class="kpi-value" id="kpi-news">—</div>
+        <div class="kpi-sub">Brasil & Tendências Globais</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Repos em Ascensão</div>
+        <div class="kpi-value" id="kpi-repos">—</div>
+        <div class="kpi-sub">GitHub (Últimos 30 dias)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Aderência Top 15</div>
+        <div class="kpi-value" id="kpi-fit">—</div>
+        <div class="kpi-sub">Cobertura da stack atual</div>
+      </div>
+    </section>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="ranking">Ranking de Habilidades</button>
+      <button class="tab-btn" data-tab="roadmap">Plano de Evolução (IA)</button>
+      <button class="tab-btn" data-tab="repos">Ferramentas Emergentes (GitHub)</button>
+    </nav>
+
+    <section id="tab-ranking" class="panel active">
+      <div class="filters">
+        <input type="search" id="search-input" placeholder="Buscar habilidade (ex: Playwright, Python, Docker, MCP)..." />
+        <select id="cat-filter">
+          <option value="ALL">Todas as áreas</option>
+        </select>
+        <select id="type-filter">
+          <option value="ALL">Todos os perfis</option>
+          <option value="Consolidada">Consolidada (Base)</option>
+          <option value="Moderna">Moderna</option>
+          <option value="Emergente">Emergente (IA/Agentes)</option>
+        </select>
+      </div>
+      <div class="skills-grid" id="skills-grid"></div>
+    </section>
+
+    <section id="tab-roadmap" class="panel">
+      <div class="markdown-box" id="synthesis-box">Carregando diagnóstico...</div>
+    </section>
+
+    <section id="tab-repos" class="panel">
+      <div class="repo-list" id="repo-list"></div>
+    </section>
+
+    <footer>
+      Desenvolvido por <strong>Mirian Soares Gomes</strong> · Coleta automatizada com Node.js, APIs públicas de vagas, GitHub Search API e auditoria LLM.
+    </footer>
+  </div>
+
+  <script>
+    // Troca de abas
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    function hasSkillInStack(skillName, myStack) {
+      const normalizedStack = myStack.join(' ').toLowerCase();
+      const tokens = skillName.toLowerCase().split(/[\s/()]+/).filter(t => t.length >= 2);
+      return tokens.some(tok => normalizedStack.includes(tok));
+    }
+
+    async function init() {
+      const res = await fetch('./data.json?t=' + Date.now());
+      const data = await res.json();
+
+      document.getElementById('updated-at').textContent = data.updatedAt || 'Recente';
+      document.getElementById('kpi-jobs').textContent = data.stats?.totalJobs ?? 0;
+      document.getElementById('kpi-news').textContent = data.stats?.totalHeadlines ?? 0;
+      document.getElementById('kpi-repos').textContent = data.stats?.totalRepos ?? 0;
+
+      const activeSkills = (data.ranking || []).filter(s => s.count > 0);
+      const top15 = activeSkills.slice(0, 15);
+      const matchedTop15 = top15.filter(s => hasSkillInStack(s.name, data.myStack || [])).length;
+      const fitPct = top15.length ? Math.round((matchedTop15 / top15.length) * 100) : 0;
+
+      document.getElementById('kpi-fit').textContent = fitPct + '%';
+      document.getElementById('stack-match-summary').textContent = `${matchedTop15} de ${top15.length} skills do Top 15 já no portfólio`;
+
+      // Preenche filtro de categorias
+      const categories = [...new Set(activeSkills.map(s => s.category))];
+      const catSelect = document.getElementById('cat-filter');
+      categories.forEach(cat => {
+        const opt = document.createElement('option');
+        opt.value = cat;
+        opt.textContent = cat;
+        catSelect.appendChild(opt);
+      });
+
+      const maxCount = Math.max(...activeSkills.map(s => s.count), 1);
+
+      function renderSkills() {
+        const q = document.getElementById('search-input').value.toLowerCase().trim();
+        const cat = catSelect.value;
+        const type = document.getElementById('type-filter').value;
+
+        const filtered = activeSkills.filter(s => {
+          if (cat !== 'ALL' && s.category !== cat) return false;
+          if (type !== 'ALL' && s.type !== type) return false;
+          if (q && !s.name.toLowerCase().includes(q) && !s.category.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        const grid = document.getElementById('skills-grid');
+        grid.innerHTML = filtered.map(s => {
+          const inStack = hasSkillInStack(s.name, data.myStack || []);
+          const typeClass = s.type === 'Emergente' ? 'pill-emergente' : (s.type === 'Moderna' ? 'pill-moderna' : 'pill-consolidada');
+          const barWidth = Math.max(6, Math.round((s.count / maxCount) * 100));
+
+          return `
+            <div class="skill-card">
+              <div class="skill-top">
+                <div>
+                  <div class="skill-name">${s.name}</div>
+                  <div class="skill-cat">${s.category}</div>
+                </div>
+              </div>
+              <div class="pills">
+                <span class="pill ${typeClass}">${s.type}</span>
+                ${inStack
+                  ? '<span class="pill pill-match">✓ Na sua stack</span>'
+                  : '<span class="pill pill-gap">+ Oportunidade de estudo</span>'}
+              </div>
+              <div class="bar-wrap"><div class="bar-fill" style="width:${barWidth}%"></div></div>
+              <div class="bar-meta">
+                <span>${s.count} vagas encontradas</span>
+                <strong>${s.pct}% da amostra</strong>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('search-input').addEventListener('input', renderSkills);
+      catSelect.addEventListener('change', renderSkills);
+      document.getElementById('type-filter').addEventListener('change', renderSkills);
+      renderSkills();
+
+      // Renderiza síntese da IA
+      const synthesisHtml = window.marked
+        ? window.marked.parse(data.synthesisMarkdown || '')
+        : `<pre>${data.synthesisMarkdown || ''}</pre>`;
+      document.getElementById('synthesis-box').innerHTML = synthesisHtml;
+
+      // Renderiza repos do GitHub
+      document.getElementById('repo-list').innerHTML = (data.githubRepos || []).map(r => `
+        <div class="repo-item">
+          <div>
+            <a href="https://github.com/${r.name}" target="_blank" rel="noopener">${r.name}</a>
+            <div class="repo-desc">${r.description || 'Sem descrição'} · Tópico: <code>${r.topic}</code> (${r.language || 'Multi'})</div>
+          </div>
+          <div class="repo-stars">⭐ ${r.stars.toLocaleString('pt-BR')}</div>
+        </div>
+      `).join('');
+    }
+
+    init().catch(err => {
+      document.getElementById('skills-grid').innerHTML = `<p>Erro ao carregar dados: ${err.message}</p>`;
+    });
+  </script>
+</body>
+</html>

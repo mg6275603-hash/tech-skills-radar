@@ -338,7 +338,30 @@ ${githubRepos.map((r) => `- **[${r.name}](https://github.com/${r.name})** (\`${r
 `;
 
   await fs.writeFile(path.resolve('RELATORIO_SKILLS.md'), markdown, 'utf8');
-  console.log('Relatório salvo com sucesso em RELATORIO_SKILLS.md');
+
+  // Salva também os dados estruturados para a vitrine web (GitHub Pages)
+  await fs.mkdir(path.resolve('docs'), { recursive: true });
+  const dashboardPayload = {
+    updatedAt: today,
+    stats: {
+      totalJobs: allJobs.length,
+      totalHeadlines: rssHeadlines.length,
+      totalRepos: githubRepos.length,
+    },
+    myStack: MY_CURRENT_STACK,
+    ranking,
+    headlines: rssHeadlines.slice(0, 12),
+    githubRepos,
+    synthesisMarkdown: synthesis,
+  };
+
+  await fs.writeFile(
+    path.resolve('docs/data.json'),
+    JSON.stringify(dashboardPayload, null, 2),
+    'utf8'
+  );
+
+  console.log('Relatório salvo em RELATORIO_SKILLS.md e docs/data.json');
 }
 
 run().catch((err) => {
