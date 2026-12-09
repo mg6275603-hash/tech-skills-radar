@@ -4,7 +4,7 @@
     "totalJobs": 86,
     "totalHeadlines": 20,
     "totalRepos": 20,
-    "activeIdeas": 11
+    "activeIdeas": 17
   },
   "myStack": [
     "Node.js",
@@ -342,21 +342,21 @@
     {
       "topic": "ai-agent",
       "name": "NousResearch/hermes-agent",
-      "stars": 269634,
+      "stars": 269635,
       "language": "Python",
       "description": "The agent that grows with you"
     },
     {
       "topic": "ai-agent",
       "name": "Panniantong/Agent-Reach",
-      "stars": 119039,
+      "stars": 119040,
       "language": "Python",
       "description": "Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees."
     },
     {
       "topic": "ai-agent",
       "name": "career-ops-hq/career-ops",
-      "stars": 87623,
+      "stars": 87625,
       "language": "JavaScript",
       "description": "Open-source AI job search agent and job finder: scan job boards, score each job 1-5 against your CV before you apply, tailor an ATS-friendly resume and cover letter, get interview prep and an application tracker. It helps you fill in each application; you press Submit. Runs locally in Codex, OpenCode and other AI CLIs, or as a Claude Code plugin."
     },
@@ -370,28 +370,28 @@
     {
       "topic": "mcp",
       "name": "morluto/rea",
-      "stars": 494615,
+      "stars": 494617,
       "language": "TypeScript",
       "description": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools"
     },
     {
       "topic": "mcp",
       "name": "affaan-m/ECC",
-      "stars": 320161,
+      "stars": 320164,
       "language": "JavaScript",
       "description": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond."
     },
     {
       "topic": "mcp",
       "name": "n8n-io/n8n",
-      "stars": 213581,
+      "stars": 213583,
       "language": "TypeScript",
       "description": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations."
     },
     {
       "topic": "mcp",
       "name": "Significant-Gravitas/AutoGPT",
-      "stars": 188388,
+      "stars": 188389,
       "language": "Python",
       "description": "AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access."
     },
@@ -405,14 +405,14 @@
     {
       "topic": "playwright",
       "name": "D4Vinci/Scrapling",
-      "stars": 108709,
+      "stars": 108710,
       "language": "Python",
       "description": "🕷️ The BEST Web Scraping framework that handles everything from a single request to a full-scale crawl! Don't be shy, join here: https://discord.gg/EMgGbDceNQ and follow here for daily tips and tricks: https://x.com/Scrapling_dev"
     },
     {
       "topic": "playwright",
       "name": "microsoft/playwright",
-      "stars": 102196,
+      "stars": 102197,
       "language": "TypeScript",
       "description": "Playwright is a framework for Web Testing and Automation. It allows testing Chromium, Firefox and WebKit with a single API. "
     },
@@ -481,6 +481,81 @@
     }
   ],
   "projectIdeas": [
+    {
+      "id": "77cc2f02fa8f",
+      "title": "Orquestrador de Jobs Serverless com AWS Lambda e Terraform",
+      "mode": "Conjunto",
+      "skills": [
+        "AWS",
+        "Terraform / IaC",
+        "Docker"
+      ],
+      "summary": "Crie um pipeline que agenda e executa jobs em contêineres Docker via AWS Lambda, tudo provisionado com Terraform; mostra capacidade de combinar serverless, containers e IaC.",
+      "createdAt": "2026-12-09",
+      "status": "active"
+    },
+    {
+      "id": "579e48adaa5e",
+      "title": "Serviço de Filtragem de Prompt Injection em Go",
+      "mode": "Solo",
+      "skills": [
+        "Go (Golang)",
+        "Prompt Engineering / Guardrails"
+      ],
+      "summary": "Desenvolva uma biblioteca em Go que analisa e sanitiza prompts antes de enviá‑los a LLMs, protegendo contra injeções; demonstra aplicação prática de guardrails de IA em linguagem de alto desempenho.",
+      "createdAt": "2026-12-09",
+      "status": "active"
+    },
+    {
+      "id": "c58c2b248584",
+      "title": "Teste de Performance de APIs com Playwright e Grafana Loki",
+      "mode": "Conjunto",
+      "skills": [
+        "Playwright",
+        "OpenTelemetry / Grafana",
+        "Docker"
+      ],
+      "summary": "Implemente scripts de carga usando Playwright, colete logs de performance com OpenTelemetry e visualize no Grafana Loki rodando em Docker; combina automação de testes com observabilidade.",
+      "createdAt": "2026-12-09",
+      "status": "active"
+    },
+    {
+      "id": "63af600ef42f",
+      "title": "Marketplace de Plugins Next.js + TypeScript com Autenticação OAuth2",
+      "mode": "Solo",
+      "skills": [
+        "Next.js",
+        "TypeScript"
+      ],
+      "summary": "Crie um marketplace onde desenvolvedores podem publicar plugins, usando Next.js e TypeScript com autenticação via OAuth2; evidencia domínio de desenvolvimento full‑stack moderno.",
+      "createdAt": "2026-12-09",
+      "status": "active"
+    },
+    {
+      "id": "3325ebba83db",
+      "title": "Painel de Métricas de Uso de AI Agents com Terraform e Azure Monitor",
+      "mode": "Conjunto",
+      "skills": [
+        "Terraform / IaC",
+        "Azure",
+        "AI Agents / Multi-Agent"
+      ],
+      "summary": "Desenvolva um conjunto de agentes de IA que simulam interações de suporte e use Terraform para provisionar Azure Monitor dashboards que exibem métricas de chamadas, mostrando integração de IA com infraestrutura como código.",
+      "createdAt": "2026-12-09",
+      "status": "active"
+    },
+    {
+      "id": "dd8f2734abf5",
+      "title": "API de Geolocalização com Go e GCP Cloud Run",
+      "mode": "Solo",
+      "skills": [
+        "Go (Golang)",
+        "GCP"
+      ],
+      "summary": "Construa um serviço HTTP em Go que recebe coordenadas e devolve informações de endereço usando a API do Google Maps, implantado no Cloud Run; demonstra proficiência em Go e em serviços serverless da GCP.",
+      "createdAt": "2026-12-09",
+      "status": "active"
+    },
     {
       "id": "6f2607b002ce",
       "title": "Monitor de Logs com OpenTelemetry e Grafana Cloud",
@@ -626,5 +701,5 @@
       "status": "active"
     }
   ],
-  "synthesisMarkdown": "### 1. O que o mercado global e brasileiro está exigindo agora  \n| Categoria | Habilidades consolidadas (alta frequência) | Habilidades emergentes (crescimento rápido) |\n|-----------|--------------------------------------------|---------------------------------------------|\n| **Infra / Cloud** | Azure, AWS, Docker, PostgreSQL/SQL, Kubernetes, Terraform, Linux | GCP (menos vagas, mas tendência de alta), Observabilidade (OpenTelemetry, Grafana) |\n| **Backend** | Python, Java/Spring Boot, Node.js, TypeScript, Go (já em ascensão) | AI Agents / Multi‑Agent, RAG, LLM Evaluation, Prompt Engineering |\n| **Frontend** | React, Next.js, TypeScript | UI‑driven AI (ex.: Copilot‑style components) |\n| **QA / Testes** | Smoke Testing, Selenium/Cypress (não aparecem nas vagas analisadas, mas ainda são “baseline”) | Playwright (modern), LLM‑driven test generation, AI‑assisted QA, Prompt Guardrails |\n| **Observabilidade / DevOps** | Docker, Kubernetes, CI/CD (GitHub Actions) | OpenTelemetry, Grafana, IaC avançado (Terraform), Cloud‑native pipelines (GitHub Actions + CDK/ Pulumi) |\n\n**Peso relativo nas 86 vagas analisadas**  \n- Consolidado: ~55 % das vagas (Azure, React, AWS, Python, Java, Node, SQL, Docker, etc.)  \n- Emergente: ~45 % (Go, AI Agents, Multi‑Agent, Prompt Engineering, LLM Evaluation, Observabilidade)\n\n**Tendência Brasil** – As manchetes mostram que a IA está criando vagas e salários mais altos, mas as empresas ainda buscam “fundação” (React, Python, Java) combinada com **competências de IA e automação**. Portanto, o candidato deve reforçar a base e, simultaneamente, ganhar credibilidade nas áreas emergentes.\n\n---\n\n### 2. Pontos fortes da sua stack atual (o que já te torna competitiva)  \n\n| Skill | Como se alinha à demanda |\n|-------|---------------------------|\n| **React + TypeScript** | 8 vagas pedem React; TypeScript está entre as top 5. |\n| **Python + FastAPI** | Python aparece em 5 vagas; FastAPI é a escolha moderna para APIs, muito valorizada em projetos de IA. |\n| **Node.js** | 4 vagas pedem Node; boa base para full‑stack e automação. |\n| **Java + Spring Boot** | 5 vagas pedem Java/Spring; ainda muito usado em grandes empresas. |\n| **SQL / PostgreSQL** | 4 vagas pedem SQL/PostgreSQL – essencial para backend data‑driven. |\n| **Git + GitHub Actions** | CI/CD básico já está no currículo; muitas vagas esperam familiaridade com pipelines. |\n| **Vercel** | Experiência em deployment serverless, útil para projetos Next.js/React. |\n| **QA Smoke Testing** | Embora não apareça nas vagas analisadas, demonstra mentalidade de qualidade. |\n| **RAG / LLM Integration (Gemini/Groq)** | Alinha‑se diretamente com a demanda emergente por AI Agents e Prompt Engineering. |\n| **Prompt Injection Safeguards** | Diferencial raro que já cobre a preocupação de segurança em IA. |\n\n**Resultado:** Você já cobre **≈70 %** das habilidades consolidadas e tem **ponto de partida** nas emergentes (IA, RAG, Prompt Guardrails).\n\n---\n\n### 3. Lacunas prioritárias para construir (ordem inteligente de estudo)\n\n| Ordem | Ferramenta / Conceito | Por que estudar agora |\n|------|-----------------------|-----------------------|\n| **1️⃣ Docker + Docker Compose** | Aparece em 4 vagas e é pré‑requisito para Kubernetes, CI/CD avançado e para rodar ambientes de IA localmente. |\n| **2️⃣ Kubernetes (ou alternativas serverless como Cloud Run)** | Só 2 vagas, mas a tendência de “cloud‑native” está crescendo; combina com Docker e permite escalar agentes de IA. |\n| **3️⃣ Cloud (AWS ou GCP)** – escolha **AWS** (6 vagas) antes de GCP (9 vagas total, mas menos foco). | Cloud é a camada onde a maioria das soluções de IA, observabilidade e CI/CD avançado rodam. |\n| **4️⃣ Observabilidade (OpenTelemetry + Grafana)** | 2 vagas, mas empresas que adotam cloud‑native exigem métricas/traces; diferencia seu perfil de “dev‑ops aware”. |\n| **5️⃣ Playwright (ou Cypress avançado)** | Nenhuma vaga listou, porém a comunidade está migrando de Selenium para Playwright por ser mais rápido e suportar IA‑driven testing. Complementa seu background de QA e abre portas para “LLM‑generated test scripts”. |\n\n**Racional da sequência**  \n1. **Docker** cria a base portátil para todos os demais.  \n2. **Kubernetes** (ou Cloud Run) permite orquestrar múltiplos containers – essencial para agentes multi‑agent e pipelines de IA.  \n3. **AWS** fornece serviços de IA (Bedrock, SageMaker), storage e CI/CD (CodePipeline) que complementam GitHub Actions.  \n4. **Observabilidade** garante que os sistemas complexos (agentes, pipelines) sejam monitoráveis – requisito cada vez mais citado em entrevistas.  \n5. **Playwright** transforma seu QA em automação moderna, pronta para ser “gerada” por LLMs.\n\n---\n\n### 4. Projeto prático de 7 dias para provar essas novas habilidades no portfólio  \n\n**Projeto:** **“AI‑Driven QA Platform for a Multi‑Agent E‑Commerce API”**  \n\n| Dia | Atividade | Resultado entregue (GitHub) |\n|-----|-----------|-----------------------------|\n| **1** | **Setup do repositório** – Crie repo `ai-qa-multiagent-ecom`. Defina README, licença MIT, CI (GitHub Actions) que roda lint + testes. | README com objetivo, diagrama de arquitetura, workflow CI. |\n| **2** | **Dockerize** – Dockerfile para API FastAPI (Python) + Dockerfile para agente AI (Node.js) + Docker‑Compose que levanta: <br>• `api` (FastAPI) <br>• `agent` (Python, usa Gemini/Groq) <br>• `postgres` <br>• `playwright` (container de teste) | `docker-compose.yml` funcional, `docker-compose up` roda tudo localmente. |\n| **3** | **Kubernetes manifest** – Converta o compose para Helm chart (ou k8s yaml) com Deployments, Services, ConfigMaps. Deploy em **Kind** (local) ou **AWS EKS** (se já tiver conta). | `helm/` ou `k8s/` com instruções de deploy. |\n| **4** | **Implementar AI Agent** – Crie um agente que, ao receber um endpoint `/search`, usa **RAG** + **Gemini** para gerar sugestões de produtos e retorna JSON. Inclua **prompt‑injection guardrails**. | Código do agente, testes unitários. |\n| **5** | **Playwright test suite** – Escreva testes end‑to‑end que: <br>1. Chamam `/search` <br>2. Validam schema da resposta <br>3. Simulam carga com 10 usuários simultâneos <br>4. Geram relatórios em HTML. | Pasta `tests/` com scripts Playwright, relatório CI. |\n| **6** | **Observabilidade** – Instrumente FastAPI e o agente com **OpenTelemetry** (exporter para **Grafana Tempo**). Crie dashboard simples no Grafana (local Docker). | Configuração OTEL, `grafana/` com dashboard JSON. |\n| **7** | **Documentação & Demo** – Gravação de 5‑min de walkthrough (YouTube ou Vimeo), link no README. Atualize CI para publicar artefatos (Docker images no GHCR, Helm chart). | Vídeo, badge de CI, link de demo ao vivo (via Railway/Render ou GitHub Codespaces). |\n\n**O que o projeto demonstra:**  \n\n- **Full‑stack** (FastAPI +"
+  "synthesisMarkdown": "### 1. O que o mercado global e brasileiro está exigindo agora  \n| Categoria | Habilidades consolidadas (alta frequência) | Habilidades emergentes (baixo/novo) | Peso total nas 86 vagas* |\n|-----------|--------------------------------------------|--------------------------------------|--------------------------|\n| **Infra / Cloud** | Azure, AWS, Docker, PostgreSQL/SQL, Kubernetes, Terraform, Linux | OpenTelemetry / Grafana, Observabilidade avançada | **≈ 30 %** |\n| **Frontend / Full‑Stack** | React, TypeScript, Next.js, Node.js | AI Agents / Multi‑Agent (usado em UI de assistentes) | **≈ 22 %** |\n| **Backend** | Python, Java / Spring Boot, Go, FastAPI, REST APIs | Prompt Engineering / Guardrails, LLM Evaluation | **≈ 25 %** |\n| **QA / Testes** | Selenium, Cypress, Playwright (presente mas ainda não requisitado nas vagas analisadas) | LLM Evaluation / AI QA, Prompt Injection Safeguards | **≈ 5 %** |\n| **Outros** | Git, GitHub Actions, Vercel | RAG, LLM Integration (já na stack da candidata) | **≈ 18 %** |\n\n\\*Percentual = número de vagas que citam a skill ÷ 86.  \n\n**Resumo:**  \n- **Consolidadas** (React, Python, Java, SQL, Docker, AWS/Azure) ainda dominam a maior parte das oportunidades.  \n- **Emergentes** (AI Agents, Prompt Engineering, Observabilidade, LLM Evaluation) estão crescendo rapidamente – especialmente em empresas que já adotam IA generativa.  \n- No Brasil, a tendência é ainda mais acentuada para **IA + criatividade** (artigos do WEF, McKinsey, Exame) e para **cloud pública** (AWS, Azure, GCP) como requisito básico.\n\n---\n\n### 2. Pontos fortes da sua stack atual (o que já te torna competitiva)  \n\n| Sua skill | Correspondência com a demanda | Por que isso te destaca |\n|-----------|------------------------------|--------------------------|\n| **Python + FastAPI** | 5 vagas (Python) + 4 vagas (REST APIs) | Backend leve, fácil de integrar com LLMs e RAG. |\n| **React + TypeScript** | 8 vagas (React) + 6 vagas (TypeScript) | Front‑end moderno, muito procurado em produtos SaaS. |\n| **Java + Spring Boot** | 5 vagas (Java/Spring) | Ainda essencial em grandes corporações e fintechs. |\n| **SQL / PostgreSQL** | 4 vagas (SQL) | Base de dados relacional continua indispensável. |\n| **Git + GitHub Actions** | 0 vagas diretas, mas implícito em *CI/CD* | Boa prática de entrega contínua, ponto de partida para aprofundar CI. |\n| **Vercel** | 0 vagas diretas, mas usado com Next.js/React | Experiência em deploy server‑less, valorizada em startups. |\n| **QA Smoke Testing + Prompt Injection Safeguards** | 2 vagas (LLM Evaluation) + 2 vagas (Prompt Engineering) | Diferencial raro: combina QA tradicional com segurança de IA. |\n\n**Conclusão:** Você já cobre **≈ 70 %** das habilidades “consolidadas” e tem **+1** ponto forte emergente (segurança de prompts). Isso te coloca como candidata forte para vagas Full‑Stack com foco em IA.\n\n---\n\n### 3. Lacunas prioritárias para construir (ordem inteligente de estudo)\n\n| Ordem | Ferramenta / Conceito | Por que estudar agora |\n|------|-----------------------|-----------------------|\n| **1️⃣ Docker** | Aparece em 4 vagas (4,7 %). É a base para **qualquer** ambiente de desenvolvimento, teste e deployment de agentes IA. Sem Docker, fica difícil reproduzir pipelines de CI/CD e rodar stacks completos (FastAPI + PostgreSQL + Selenium). |\n| **2️⃣ AWS (ou GCP)** | 6 vagas (7 %). Cloud pública oferece **serviços gerenciados de IA (Bedrock, Vertex AI)**, storage, e CI/CD (CodeBuild, CodePipeline). Dominar ao menos um provedor permite migrar de Vercel para infra mais robusta e ganhar salários maiores. |\n| **3️⃣ Kubernetes + Observabilidade (OpenTelemetry/Grafana)** | 2 vagas cada, mas tendência de crescimento rápido. Depois de Docker, entender orquestração e monitoramento é essencial para escalar agentes multi‑agent e garantir SLA em produção. |\n| **4️⃣ Playwright (ou Cypress)** | 0 vagas hoje, porém **QA moderna** está migrando de Selenium para ferramentas headless mais rápidas e integráveis a pipelines CI. Complementa seu background de Smoke Testing e abre portas para vagas de **AI QA**. |\n| **5️⃣ Terraform / IaC** | 1 vaga (1,2 %). Não é prioridade absoluta, mas ao combinar Docker + Cloud, IaC garante **reprodutibilidade** e facilita entrevistas técnicas que pedem “infra como código”. |\n\n**Estratégia de estudo:**  \n- **Semana 1‑2:** Docker + Docker‑Compose (containers para FastAPI, React, PostgreSQL, Playwright).  \n- **Semana 3‑4:** AWS Fundamentals (IAM, ECS/Fargate, RDS, S3) + deploy do stack Dockerizado.  \n- **Semana 5‑6:** Kubernetes (minikube/k3s) + OpenTelemetry (instrumentar FastAPI) + Grafana dashboards.  \n- **Semana 7‑8:** Playwright (testes end‑to‑end) integrado ao GitHub Actions.  \n- **Semana 9:** Terraform (modular para criar VPC, RDS, ECS).  \n\n---\n\n### 4. Projeto prático de 7 dias para provar essas novas habilidades no portfólio  \n\n**Projeto:** **“AI‑Guarded E‑Commerce QA Bot”**  \nUm mini‑e‑commerce (frontend React/Next.js + backend FastAPI) que usa um **LLM (Gemini ou Groq)** para gerar e validar casos de teste, executa‑os com **Playwright**, roda tudo em **Docker** e é provisionado na **AWS (ECS/Fargate + RDS PostgreSQL)** com **monitoramento OpenTelemetry + Grafana**.  \n\n| Dia | Atividade | Resultado no GitHub |\n|-----|-----------|----------------------|\n| **1** | Criar repositório monorepo (`/frontend`, `/backend`, `/infra`). Configurar Docker‑Compose com FastAPI, React, PostgreSQL. | `README.md` com diagrama de arquitetura. |\n| **2** | Implementar API de **RAG** que recebe um prompt (ex.: “gerar teste de compra”) e devolve um caso de teste em JSON usando o LLM. | Código `backend/app/rag.py`. |\n| **3** | Escrever script **Playwright** que lê o JSON, executa fluxo (login → buscar produto → checkout) e gera relatório JUnit. | Pasta `tests/e2e/`. |\n| **4** | Criar workflow **GitHub Actions** que: <br>1️⃣ Build Docker images <br>2️⃣ Deploy temporário no **AWS ECS Fargate** (usando `aws-actions/configure-aws-credentials`) <br>3️⃣ Executa Playwright contra a URL pública <br>4️⃣ Publica artefatos (relatório, screenshots). | Arquivo `.github/workflows/ci.yml`. |\n| **5** | Instrumentar FastAPI com **OpenTelemetry** (exporter para **OTLP**) e criar dashboard **Grafana** (CPU, latency, erros). | Pasta `infra/terraform/` com recursos Grafana + CloudWatch. |\n| **6** | Adicionar **Prompt Injection Guardrails**: validar entrada do usuário antes de enviar ao LLM (regex + whitelist). Documentar testes de segurança. | Código `backend/app/guardrails.py` + testes unitários. |\n| **7** | Refatorar tudo para **Terraform** (VPC, RDS, ECS, IAM). Atualizar README com instruções “Deploy with one `terraform apply`”. Criar vídeo curto (2 min)"
 }
